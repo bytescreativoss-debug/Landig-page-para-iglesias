@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  image-slot:not(:defined) { display:block; background:#e7e2d9; }
+  #vn-toggle { display:none; }
+  .vn-burger { display:none; }
+  @media (max-width:900px) {
+    .vn-burger { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; cursor:pointer; }
+    .vn-nav {
+      position:absolute; top:100%; right:5vw; left:5vw; flex-direction:column !important;
+      align-items:stretch !important; gap:0 !important; background:#17212E;
+      padding:8px 0; display:none !important; box-shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+    #vn-toggle:checked ~ .vn-nav { display:flex !important; }
+    .vn-nav a { padding:15px 22px !important; opacity:1 !important; }
+    .vn-nav a[href="#ofrenda"] { margin:6px 14px 10px; text-align:center; }
+    .vn-grid3 { grid-template-columns:1fr !important; }
+    .vn-creemos { grid-template-columns:1fr !important; gap:34px !important; }
+    .vn-creemos image-slot { height:280px !important; }
+    .vn-footer { grid-template-columns:1fr 1fr !important; gap:32px !important; }
+    .vn-mapsection { display:flex; flex-direction:column; }
+    .vn-mapcard { position:static !important; transform:none !important; max-width:none !important; box-shadow:none !important; }
+    .vn-hero-h1 { line-height:1 !important; }
+  }
+  @media (max-width:560px) {
+    .vn-footer { grid-template-columns:1fr !important; }
+  }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div style="font-family:'Source Sans 3',sans-serif;color:#17212E;background:#ffffff;overflow-x:hidden;">
+
+  <!-- ===== NAV ===== -->
+  <header style="position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px 6vw;">
+    <a href="#top" style="display:flex;align-items:center;gap:14px;text-decoration:none;">
+      <span style="display:inline-flex;width:46px;height:46px;border-radius:50%;background:#EE6C4D;align-items:center;justify-content:center;flex:none;">
+        <svg width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M10 30c8 4 17 1 23-7-1 6-4 10-9 13 5 0 10-2 14-6-2 8-9 13-17 12-6-1-10-5-11-12z" fill="#fff"/><circle cx="30" cy="16" r="3" fill="#fff"/></svg>
+      </span>
+      <span style="line-height:1;">
+        <span style="display:block;font-family:'Oswald',sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;color:#fff;">VIDA NUEVA</span>
+        <span style="display:block;font-family:'Oswald',sans-serif;font-weight:300;font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.7);">IGLESIA CRISTIANA</span>
+      </span>
+    </a>
+    <input type="checkbox" id="vn-toggle">
+    <label for="vn-toggle" class="vn-burger" aria-label="Menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></label>
+    <nav class="vn-nav" style="display:flex;align-items:center;gap:30px;font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;">
+      <a href="#horarios" style="color:#fff;text-decoration:none;opacity:.85;">Horarios</a>
+      <a href="#ministerios" style="color:#fff;text-decoration:none;opacity:.85;">Ministerios</a>
+      <a href="#creemos" style="color:#fff;text-decoration:none;opacity:.85;">Creemos</a>
+      <a href="#eventos" style="color:#fff;text-decoration:none;opacity:.85;">Eventos</a>
+      <a href="#ofrenda" style="color:#17212E;background:#EE6C4D;text-decoration:none;padding:10px 20px;">Ofrendar</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="top" style="position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;">
+    <image-slot id="hero-bg" shape="rect" fit="cover" src="./imagenes/f29a27405f95d469cf2db01c64042052.jpg" placeholder="Arrastrá aquí la foto principal (alabanza / congregación)" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,33,46,.72) 0%,rgba(23,33,46,.55) 45%,rgba(23,33,46,.82) 100%);"></div>
+    <div style="position:relative;z-index:10;max-width:760px;padding:120px 24px 60px;">
+      <p style="font-family:'Oswald',sans-serif;font-weight:400;letter-spacing:5px;text-transform:uppercase;color:#EE6C4D;font-size:15px;margin:0 0 18px;">Bienvenido a casa</p>
+      <h1 class="vn-hero-h1" style="font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;color:#fff;font-size:clamp(44px,7vw,88px);line-height:.98;margin:0;letter-spacing:1px;">Te estamos<br>esperando</h1>
+      <p style="color:rgba(255,255,255,.9);font-size:19px;line-height:1.6;max-width:560px;margin:26px auto 36px;">Somos una comunidad cristiana en José C. Paz donde cada persona encuentra fe, familia y un nuevo comienzo. Vení tal como estás.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="#horarios" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:15px;color:#17212E;background:#fff;padding:16px 34px;text-decoration:none;">Horarios de culto</a>
+        <a href="#mapa" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:15px;color:#fff;border:2px solid rgba(255,255,255,.7);padding:14px 32px;text-decoration:none;">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HORARIOS ===== -->
+  <section id="horarios" style="text-align:center;padding:90px 6vw 70px;max-width:820px;margin:0 auto;">
+    <span style="display:inline-block;width:46px;height:3px;background:#EE6C4D;margin-bottom:26px;"></span>
+    <h2 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:clamp(28px,4vw,40px);margin:0;">Sumate a un culto</h2>
+    <div style="display:flex;gap:48px;justify-content:center;flex-wrap:wrap;margin:36px 0 26px;">
+      <div>
+        <p style="font-family:'Oswald',sans-serif;font-weight:600;font-size:22px;letter-spacing:1px;margin:0;color:#3D5A80;">DOMINGOS</p>
+        <p style="font-size:17px;color:#4a5568;margin:6px 0 0;">10:00 hs &nbsp;·&nbsp; 19:00 hs</p>
+      </div>
+      <div style="width:1px;background:#e2ddd3;"></div>
+      <div>
+        <p style="font-family:'Oswald',sans-serif;font-weight:600;font-size:22px;letter-spacing:1px;margin:0;color:#3D5A80;">MIÉRCOLES</p>
+        <p style="font-size:17px;color:#4a5568;margin:6px 0 0;">20:00 hs &nbsp;·&nbsp; Oración</p>
+      </div>
+    </div>
+    <p style="font-size:17px;line-height:1.7;color:#5a6472;max-width:620px;margin:0 auto;">Te recomendamos llegar 15 minutos antes para tomar un café y dejar a los más chicos en Vida Kids. Hay lugar para vos y tu familia en los dos horarios del domingo.</p>
+  </section>
+
+  <!-- ===== MAPA ===== -->
+  <section id="mapa" class="vn-mapsection" style="position:relative;">
+    <iframe title="Ubicación Vida Nueva" src="https://www.google.com/maps?q=Jos%C3%A9%20C.%20Paz%2C%20Buenos%20Aires&output=embed" style="display:block;width:100%;height:420px;border:0;filter:grayscale(.35) contrast(1.05);"></iframe>
+    <div class="vn-mapcard" style="position:absolute;top:50%;left:6vw;transform:translateY(-50%);background:#fff;padding:26px 30px;box-shadow:0 18px 50px rgba(23,33,46,.18);max-width:320px;">
+      <p style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#EE6C4D;font-size:13px;margin:0 0 10px;">Dónde encontrarnos</p>
+      <p style="font-family:'Oswald',sans-serif;font-weight:500;font-size:20px;margin:0 0 4px;color:#17212E;">Vida Nueva</p>
+      <p style="font-size:16px;line-height:1.55;color:#5a6472;margin:0 0 16px;">Av. Pte. Juan D. Perón 5240<br>José C. Paz, Buenos Aires</p>
+      <a href="https://www.google.com/maps?q=Jos%C3%A9+C.+Paz,+Buenos+Aires" target="_blank" rel="noopener" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:#3D5A80;text-decoration:none;border-bottom:2px solid #EE6C4D;padding-bottom:3px;">Ver indicaciones →</a>
+    </div>
+  </section>
+
+  <!-- ===== MINISTERIOS ===== -->
+  <section id="ministerios" style="padding:90px 6vw;max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:50px;">
+      <span style="display:inline-block;width:46px;height:3px;background:#EE6C4D;margin-bottom:22px;"></span>
+      <h2 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:clamp(28px,4vw,40px);margin:0;">Hay un lugar para vos</h2>
+      <p style="font-size:17px;color:#5a6472;max-width:560px;margin:14px auto 0;">Cada etapa de la vida tiene un espacio donde crecer en comunidad.</p>
+    </div>
+    <div class="vn-grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;">
+      <div style="text-align:center;">
+        <image-slot id="min-kids" shape="rect" src="./imagenes/76f5850bfe12606b9227821ff9490b89.jpg" placeholder="Foto de Vida Kids" style="width:100%;height:230px;"></image-slot>
+        <h3 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-size:20px;margin:22px 0 10px;">Vida Kids</h3>
+        <p style="font-size:16px;line-height:1.65;color:#5a6472;margin:0 0 20px;">Un espacio seguro y divertido para chicos de 0 a 11 años, donde aprenden del amor de Dios y hacen amigos para toda la vida.</p>
+        <a href="#" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:#17212E;border:2px solid #17212E;padding:11px 22px;text-decoration:none;">Conocer más</a>
+      </div>
+      <div style="text-align:center;">
+        <image-slot id="min-jov" shape="rect" src="./imagenes/45ac71bbdaac4969166ee70182268185.jpg" placeholder="Foto de Jóvenes" style="width:100%;height:230px;"></image-slot>
+        <h3 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-size:20px;margin:22px 0 10px;">Jóvenes</h3>
+        <p style="font-size:16px;line-height:1.65;color:#5a6472;margin:0 0 20px;">Adolescentes y jóvenes que buscan vivir su fe de verdad, enfrentar los desafíos de su generación y encontrar amistades genuinas.</p>
+        <a href="#" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:#17212E;border:2px solid #17212E;padding:11px 22px;text-decoration:none;">Conocer más</a>
+      </div>
+      <div style="text-align:center;">
+        <image-slot id="min-adu" shape="rect" src="./imagenes/5a43a659e2892f4688ccf0a6bd4773c7.jpg" placeholder="Foto de Adultos / Familias" style="width:100%;height:230px;"></image-slot>
+        <h3 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-size:20px;margin:22px 0 10px;">Adultos y Familias</h3>
+        <p style="font-size:16px;line-height:1.65;color:#5a6472;margin:0 0 20px;">Grupos de crecimiento, matrimonios y células que se reúnen durante la semana para compartir la vida y crecer en fe juntos.</p>
+        <a href="#" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:#17212E;border:2px solid #17212E;padding:11px 22px;text-decoration:none;">Conocer más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIMER PASO (banda pizarra) ===== -->
+  <section style="background:#3D5A80;color:#fff;text-align:center;padding:80px 6vw;">
+    <div style="max-width:720px;margin:0 auto;">
+      <h2 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:clamp(26px,4vw,38px);margin:0 0 20px;">Tu primer paso</h2>
+      <p style="font-size:18px;line-height:1.75;color:rgba(255,255,255,.9);margin:0 0 34px;">¿Es tu primera vez en Vida Nueva? Nos encantaría conocerte. Acercate un <strong style="color:#fff;">domingo a las 10:00 hs</strong> y contanos quién sos: vamos a tomar un café, presentarte a la comunidad y ayudarte a dar tus primeros pasos en la fe.</p>
+      <a href="#ofrenda" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:15px;color:#3D5A80;background:#fff;padding:16px 36px;text-decoration:none;">Quiero visitarlos</a>
+    </div>
+  </section>
+
+  <!-- ===== CREEMOS ===== -->
+  <section id="creemos" style="background:#F5F1EB;padding:90px 6vw;">
+    <div class="vn-creemos" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;">
+      <div>
+        <span style="display:inline-block;width:46px;height:3px;background:#EE6C4D;margin-bottom:22px;"></span>
+        <h2 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:clamp(28px,4vw,40px);margin:0 0 20px;line-height:1.05;">Lo que creemos<br>guía lo que hacemos</h2>
+        <p style="font-size:17px;line-height:1.75;color:#5a6472;margin:0 0 18px;">Creemos en un Dios que ama a las personas y transforma vidas. Creemos que la iglesia es una familia, y que la fe se vive en comunidad, en el servicio y en la esperanza que da Jesús.</p>
+        <p style="font-size:17px;line-height:1.75;color:#5a6472;margin:0 0 28px;">Nuestra misión es que cada persona de José C. Paz encuentre un lugar donde pertenecer y una vida nueva.</p>
+        <a href="#" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:#17212E;border:2px solid #17212E;padding:12px 26px;text-decoration:none;">Ver nuestra declaración de fe</a>
+      </div>
+      <image-slot id="creemos-img" shape="rounded" radius="4" placeholder="Foto de la comunidad" style="width:100%;height:400px;"></image-slot>
+    </div>
+  </section>
+
+  <!-- ===== EVENTOS ===== -->
+  <section id="eventos" style="padding:90px 6vw;max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;">
+      <span style="display:inline-block;width:46px;height:3px;background:#EE6C4D;margin-bottom:22px;"></span>
+      <h2 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:clamp(28px,4vw,40px);margin:0;">Próximos eventos</h2>
+    </div>
+    <div class="vn-grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+      <div style="border:1px solid #e6e1d7;">
+        <image-slot id="ev1" shape="rect" placeholder="Foto evento 1" style="width:100%;height:180px;"></image-slot>
+        <div style="padding:22px 24px;">
+          <p style="font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1.5px;color:#EE6C4D;font-size:13px;margin:0 0 8px;">SÁB 19 JUL · 18:00 HS</p>
+          <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:21px;margin:0 0 8px;">Noche de Alabanza</h3>
+          <p style="font-size:15px;line-height:1.6;color:#5a6472;margin:0;">Una noche para adorar juntos en familia, con música en vivo y un tiempo de oración.</p>
+        </div>
+      </div>
+      <div style="border:1px solid #e6e1d7;">
+        <image-slot id="ev2" shape="rect" placeholder="Foto evento 2" style="width:100%;height:180px;"></image-slot>
+        <div style="padding:22px 24px;">
+          <p style="font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1.5px;color:#EE6C4D;font-size:13px;margin:0 0 8px;">DOM 27 JUL · 10:00 HS</p>
+          <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:21px;margin:0 0 8px;">Bautismos</h3>
+          <p style="font-size:15px;line-height:1.6;color:#5a6472;margin:0;">Celebramos a quienes deciden dar un paso público en su fe. ¡Sumate a la fiesta!</p>
+        </div>
+      </div>
+      <div style="border:1px solid #e6e1d7;">
+        <image-slot id="ev3" shape="rect" placeholder="Foto evento 3" style="width:100%;height:180px;"></image-slot>
+        <div style="padding:22px 24px;">
+          <p style="font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1.5px;color:#EE6C4D;font-size:13px;margin:0 0 8px;">SÁB 2 AGO · 16:00 HS</p>
+          <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:21px;margin:0 0 8px;">Encuentro de Jóvenes</h3>
+          <p style="font-size:15px;line-height:1.6;color:#5a6472;margin:0;">Juegos, charla y un mensaje pensado para la nueva generación de Vida Nueva.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OFRENDA CTA ===== -->
+  <section id="ofrenda" style="position:relative;text-align:center;padding:100px 6vw;overflow:hidden;background:#17212E;">
+    <image-slot id="ofrenda-bg" shape="rect" fit="cover" placeholder="Foto de fondo (opcional)" style="position:absolute;inset:0;width:100%;height:100%;opacity:.28;"></image-slot>
+    <div style="position:relative;z-index:5;max-width:640px;margin:0 auto;">
+      <h2 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:clamp(28px,4vw,42px);color:#fff;margin:0 0 18px;">Sé parte de lo que Dios hace</h2>
+      <p style="font-size:18px;line-height:1.7;color:rgba(255,255,255,.85);margin:0 0 32px;">Tu ofrenda sostiene los ministerios, la ayuda social y la obra de Vida Nueva en José C. Paz. Gracias por sembrar con generosidad.</p>
+      <a href="#" style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:15px;color:#17212E;background:#EE6C4D;padding:17px 40px;text-decoration:none;">Ofrendar ahora</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background:#131b26;color:rgba(255,255,255,.75);padding:64px 6vw 32px;">
+    <div class="vn-footer" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:#EE6C4D;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M10 30c8 4 17 1 23-7-1 6-4 10-9 13 5 0 10-2 14-6-2 8-9 13-17 12-6-1-10-5-11-12z" fill="#fff"/><circle cx="30" cy="16" r="3" fill="#fff"/></svg>
+          </span>
+          <span style="font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;letter-spacing:2px;color:#fff;">VIDA NUEVA</span>
+        </div>
+        <p style="font-size:15px;line-height:1.7;margin:0 0 18px;max-width:280px;">Una comunidad cristiana que cree en la familia, la fe y los nuevos comienzos.</p>
+        <div style="display:flex;gap:12px;">
+          <a href="#" aria-label="Instagram" style="display:inline-flex;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);align-items:center;justify-content:center;color:#fff;text-decoration:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook" style="display:inline-flex;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);align-items:center;justify-content:center;color:#fff;text-decoration:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+          <a href="#" aria-label="YouTube" style="display:inline-flex;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);align-items:center;justify-content:center;color:#fff;text-decoration:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3-.4-4.3a2.5 2.5 0 0 0-1.8-1.8C18.5 5.5 12 5.5 12 5.5s-6.5 0-7.8.4A2.5 2.5 0 0 0 2.4 7.7C2 9 2 12 2 12s0 3 .4 4.3a2.5 2.5 0 0 0 1.8 1.8c1.3.4 7.8.4 7.8.4s6.5 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15 22 12 22 12zM10 15V9l5 3-5 3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#fff;margin:0 0 16px;">Horarios</p>
+        <p style="font-size:15px;line-height:1.9;margin:0;">Domingos 10:00 y 19:00 hs<br>Miércoles 20:00 hs</p>
+      </div>
+      <div>
+        <p style="font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#fff;margin:0 0 16px;">Contacto</p>
+        <p style="font-size:15px;line-height:1.9;margin:0;">WhatsApp +54 9 11 5555-1234<br>hola@vidanueva.org.ar<br>@vidanuevajcp</p>
+      </div>
+      <div>
+        <p style="font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#fff;margin:0 0 16px;">Dirección</p>
+        <p style="font-size:15px;line-height:1.9;margin:0;">Av. Pte. Juan D. Perón 5240<br>José C. Paz<br>Buenos Aires</p>
+      </div>
+    </div>
+    <div style="max-width:1100px;margin:44px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.45);text-align:center;">© 2026 Iglesia Vida Nueva · José C. Paz. Todos los derechos reservados.</div>
+  </footer>
+
+</div>
+</x-dc>
+</body>
+</html>
